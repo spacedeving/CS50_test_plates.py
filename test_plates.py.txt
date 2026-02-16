@@ -1,0 +1,26 @@
+test_plates.py
+
+from plates import is_valid
+
+def test_len():
+    assert is_valid("t") == False
+    assert is_valid("t2") == False
+    assert is_valid("tomatoes") == False
+    assert is_valid("tomato") == True
+
+def test_first_two():
+    assert is_valid("3omato") == False
+    assert is_valid("22mato") == False
+def test_letters():
+    assert is_valid("CS50") == True
+    assert is_valid("CS05") == False
+    assert is_valid("toma2o") == False
+    assert is_valid("TOMAT!") == False
+    assert is_valid("TO-MAT!") == False
+    assert is_valid("TOMAT.") == False
+
+
+
+# check is len is greater than 2 letters but not more than six
+# chech the first two letters for being letters (they shoud not be numbers)
+# no letters can be added after numbers
